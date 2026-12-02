@@ -1,0 +1,48 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Data (images stay local; folder structure is kept via .gitkeep) ----
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+
+# ---- Model checkpoints ----
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# ---- Outputs (figures, logs, TensorBoard runs) ----
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep
+runs/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Secrets ----
+.env
