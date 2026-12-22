@@ -85,15 +85,23 @@ class Classifier(nn.Module):
                  freeze_encoder: bool = True, dropout: float = 0.3):
         super().__init__()
         self.encoder = encoder
+        self.freeze_encoder = freeze_encoder
         if freeze_encoder:
             for p in self.encoder.parameters():
                 p.requires_grad = False
         self.head = nn.Sequential(
+            nn.BatchNorm1d(latent_dim),  # latent values have arbitrary scale
             nn.Linear(latent_dim, 64),
             nn.ReLU(inplace=True),
             nn.Dropout(dropout),
             nn.Linear(64, num_classes),
         )
+
+    def train(self, mode: bool = True):
+        super().train(mode)
+        if self.freeze_encoder:
+            self.encoder.eval()  # otherwise BatchNorm statistics keep changing
+        return self
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.head(self.encoder(x))
