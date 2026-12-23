@@ -65,7 +65,7 @@ python -m object_classifier.predict photo.jpg     # classify a new photo
 
 ## Results [so far]
 
-102 photos of 19 objects (books 26, glasses 32, mugs 21, shoes 23). Each test holds out every photo of one object, so the model is scored on objects it has never seen. Network scores are averaged over 3 seeds.
+102 (books 26, glasses 32, mugs 21, shoes 23) photos of 19 unique objects. Each test holds out every photo of one object, so the model is scored on objects it has never seen. Network scores are averaged over 3 seeds.
 
 | Method | Accuracy |
 |---|---|
@@ -76,7 +76,7 @@ python -m object_classifier.predict photo.jpg     # classify a new photo
 | **Corner colours only (no object needed)** | **72%** |
 | Logistic regression on raw pixels | 76% |
 
-The average colour of the four image corners predicts the class better than the network does. This is likely because I photographed each class one after another, resulting in some background and lighting variance. [**To be improved**]
+The average colour of the four image corners predicts the class better than the network does. This is likely because I photographed each class one after another, resulting in some background and lighting variance. [**To be improved...**]
 
 A random photo split gives higher network scores (75-78%) because photos of the same object land in both training and test sets.
 
